@@ -1,0 +1,235 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "inputUrl": {
+        "type": "string"
+      },
+      "finalUrl": {
+        "type": "string"
+      },
+      "hostname": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "httpStatus": {
+        "type": ["integer", "null"]
+      },
+      "responseTimeMs": {
+        "type": "integer"
+      },
+      "auditedAt": {
+        "type": "string"
+      },
+      "overallScore": {
+        "type": "integer"
+      },
+      "grade": {
+        "type": "string"
+      },
+      "aiReadinessScore": {
+        "type": "integer"
+      },
+      "seoScore": {
+        "type": "integer"
+      },
+      "securityScore": {
+        "type": "integer"
+      },
+      "criticalIssueCount": {
+        "type": "integer"
+      },
+      "highIssueCount": {
+        "type": "integer"
+      },
+      "mediumIssueCount": {
+        "type": "integer"
+      },
+      "lowIssueCount": {
+        "type": "integer"
+      },
+      "tlsProtocol": {
+        "type": ["string", "null"]
+      },
+      "tlsIssuer": {
+        "type": ["string", "null"]
+      },
+      "tlsDaysUntilExpiry": {
+        "type": ["integer", "null"]
+      },
+      "llmsTxtPresent": {
+        "type": "boolean"
+      },
+      "robotsTxtPresent": {
+        "type": "boolean"
+      },
+      "sitemapPresent": {
+        "type": "boolean"
+      },
+      "jsonLdTypes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "aiReadiness": {
+        "type": ["object", "null"]
+      },
+      "seo": {
+        "type": ["object", "null"]
+      },
+      "securityTls": {
+        "type": ["object", "null"]
+      },
+      "recommendations": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "error": {
+        "type": ["string", "null"]
+      }
+    },
+    "required": [
+      "inputUrl",
+      "hostname",
+      "status",
+      "overallScore",
+      "grade",
+      "aiReadinessScore",
+      "seoScore",
+      "securityScore"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Audit Overview",
+      "transformation": {
+        "fields": [
+          "hostname",
+          "status",
+          "overallScore",
+          "grade",
+          "aiReadinessScore",
+          "seoScore",
+          "securityScore",
+          "criticalIssueCount",
+          "highIssueCount",
+          "tlsDaysUntilExpiry",
+          "llmsTxtPresent",
+          "finalUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "hostname": {
+            "label": "Hostname",
+            "format": "text"
+          },
+          "status": {
+            "label": "Status",
+            "format": "text"
+          },
+          "overallScore": {
+            "label": "Overall",
+            "format": "number"
+          },
+          "grade": {
+            "label": "Grade",
+            "format": "text"
+          },
+          "aiReadinessScore": {
+            "label": "AI-Readiness",
+            "format": "number"
+          },
+          "seoScore": {
+            "label": "SEO",
+            "format": "number"
+          },
+          "securityScore": {
+            "label": "Security & TLS",
+            "format": "number"
+          },
+          "criticalIssueCount": {
+            "label": "Critical",
+            "format": "number"
+          },
+          "highIssueCount": {
+            "label": "High",
+            "format": "number"
+          },
+          "tlsDaysUntilExpiry": {
+            "label": "TLS Days Left",
+            "format": "number"
+          },
+          "llmsTxtPresent": {
+            "label": "llms.txt",
+            "format": "boolean"
+          },
+          "finalUrl": {
+            "label": "Final URL",
+            "format": "link"
+          }
+        }
+      }
+    },
+    "security_tls": {
+      "title": "Security & TLS Health",
+      "transformation": {
+        "fields": [
+          "hostname",
+          "securityScore",
+          "tlsProtocol",
+          "tlsIssuer",
+          "tlsDaysUntilExpiry",
+          "criticalIssueCount",
+          "highIssueCount",
+          "httpStatus"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "hostname": {
+            "label": "Hostname",
+            "format": "text"
+          },
+          "securityScore": {
+            "label": "Security Score",
+            "format": "number"
+          },
+          "tlsProtocol": {
+            "label": "TLS Version",
+            "format": "text"
+          },
+          "tlsIssuer": {
+            "label": "Certificate Issuer",
+            "format": "text"
+          },
+          "tlsDaysUntilExpiry": {
+            "label": "Days Until Expiry",
+            "format": "number"
+          },
+          "criticalIssueCount": {
+            "label": "Critical Issues",
+            "format": "number"
+          },
+          "highIssueCount": {
+            "label": "High Issues",
+            "format": "number"
+          },
+          "httpStatus": {
+            "label": "HTTP Status",
+            "format": "number"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "ai-readiness-seo-ssl-auditor-mcp",
+  "title": "Website AI-Readiness, SEO, Security Headers & TLS/SSL Auditor",
+  "description": "Polite read-only technical auditor for public HTTPS websites. Evaluates AI-Readiness (llms.txt, llms-full.txt, AI crawler robots.txt policies, sitemap.xml, JSON-LD), SEO fundamentals, HTTP security headers, and TLS/SSL certificate expiry with deterministic 0-100 scoring and MCP Server support.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

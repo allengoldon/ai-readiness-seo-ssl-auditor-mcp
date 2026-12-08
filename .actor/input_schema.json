@@ -1,0 +1,87 @@
+{
+  "title": "Website AI-Readiness, SEO, Security Headers & TLS/SSL Auditor Input",
+  "description": "Provide one or more public HTTPS URLs to audit for AI-Readiness (llms.txt, AI bot policies, sitemap, JSON-LD), technical SEO metadata, HTTP security response headers, and TLS/SSL certificate health.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Target HTTPS URLs",
+      "type": "array",
+      "description": "List of public HTTPS website URLs to audit (HTTPS-only; private IPs, localhost, link-local, cloud metadata, and CGNAT targets are blocked automatically).",
+      "editor": "stringList",
+      "prefill": [
+        "https://docs.python.org/",
+        "https://apify.com/"
+      ],
+      "default": [
+        "https://docs.python.org/",
+        "https://apify.com/"
+      ]
+    },
+    "checkTls": {
+      "title": "Inspect TLS/SSL Certificate",
+      "type": "boolean",
+      "description": "Perform a standard TLS handshake to inspect protocol version, certificate issuer, SANs, and days until expiry.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "checkLlmsTxt": {
+      "title": "Check /llms.txt and /llms-full.txt",
+      "type": "boolean",
+      "description": "Check whether public /llms.txt and /llms-full.txt AI discovery files exist and measure their byte size.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "checkRobotsTxt": {
+      "title": "Check /robots.txt AI Bot Policies",
+      "type": "boolean",
+      "description": "Fetch /robots.txt and evaluate allow/disallow policies for GPTBot, ClaudeBot, PerplexityBot, Google-Extended, and OAI-SearchBot.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "checkSitemap": {
+      "title": "Check /sitemap.xml",
+      "type": "boolean",
+      "description": "Verify public sitemap availability and estimate indexed URL entries.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "includeRawHeaders": {
+      "title": "Include Raw HTTP Response Headers",
+      "type": "boolean",
+      "description": "Attach normalized homepage HTTP response headers to each dataset item for deep debugging.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "timeoutSeconds": {
+      "title": "Network Timeout (Seconds)",
+      "type": "integer",
+      "description": "Per-request socket and TLS timeout in seconds.",
+      "editor": "number",
+      "default": 12,
+      "minimum": 3,
+      "maximum": 30
+    },
+    "maxHtmlBytes": {
+      "title": "Maximum HTML Download Size (Bytes)",
+      "type": "integer",
+      "description": "Maximum number of bytes read from each homepage response body.",
+      "editor": "number",
+      "default": 1500000,
+      "minimum": 65536,
+      "maximum": 5000000
+    },
+    "maxRedirects": {
+      "title": "Maximum HTTPS Redirect Hops",
+      "type": "integer",
+      "description": "Maximum number of HTTPS redirects followed per request (each hop is independently SSRF-validated).",
+      "editor": "number",
+      "default": 5,
+      "minimum": 0,
+      "maximum": 10
+    }
+  },
+  "required": [
+    "urls"
+  ]
+}

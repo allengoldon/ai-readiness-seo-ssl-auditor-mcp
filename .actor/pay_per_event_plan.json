@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pricingModel": "PAY_PER_EVENT",
+  "currency": "USD",
+  "events": [
+    {
+      "eventName": "apify-actor-start",
+      "title": "Actor Run Start",
+      "description": "Charged once per audit run initialization.",
+      "priceUsd": 0.005,
+      "priceMicroUsd": 5000
+    },
+    {
+      "eventName": "domain-audited",
+      "title": "Domain Audited",
+      "description": "Charged once per public HTTPS website audited across AI-Readiness, SEO, Security Headers, and TLS/SSL.",
+      "priceUsd": 0.015,
+      "priceMicroUsd": 15000
+    },
+    {
+      "eventName": "critical-issue-flagged",
+      "title": "Critical Issue Flagged",
+      "description": "Charged per CRITICAL security or certificate expiration finding surfaced with remediation guidance.",
+      "priceUsd": 0.002,
+      "priceMicroUsd": 2000
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Website AI-Readiness, SEO, Security Headers & TLS/SSL Audit Output",
+  "description": "Structured per-domain audit dataset items, run-level JSON summary, and executive Markdown report.",
+  "type": "object",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Domain Audit Dataset",
+      "description": "Per-domain structured JSON records containing AI-Readiness, SEO, Security & TLS scores, details, and prioritized recommendations.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary JSON",
+      "description": "Aggregate metrics, score averages, issue counts, and pay-per-event billing ledger.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    },
+    "report": {
+      "type": "string",
+      "title": "Executive Audit Report (Markdown)",
+      "description": "Human-readable executive audit brief ready to share with engineering, SEO, and security teams.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/REPORT.md"
+    }
+  }
+}
